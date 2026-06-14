@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-06-12"
+lastupdated: "2026-06-14"
 
 keywords:
 
@@ -294,25 +294,59 @@ Map the architecture to the controls regulators expect. Indicative obligations a
 
 The sources below were used to verify current product capabilities and are recommended for deeper reading. Always confirm against the latest official documentation, as cloud services evolve rapidly.
 
-- IBM — Red Hat AI on IBM Cloud (RHEL AI, OpenShift AI, InstructLab, Inference) — <https://www.ibm.com/products/redhat-ai>
+### Red Hat AI Platform
+{: #red-hat-ai-platform}
 
-- Red Hat — Red Hat AI InstructLab on IBM Cloud — <https://www.redhat.com/en/products/ai/instructlab-on-ibm-cloud>
+- [Red Hat AI on IBM Cloud](https://www.ibm.com/products/redhat-ai) — RHEL AI, OpenShift AI, InstructLab and Inference services
+- [Red Hat AI InstructLab on IBM Cloud](https://www.redhat.com/en/products/ai/instructlab-on-ibm-cloud) — Model customization and tuning
+- [Red Hat OpenShift AI](https://www.redhat.com/en/products/ai/openshift-ai) — Enterprise AI platform
 
-- Red Hat — Red Hat OpenShift AI — <https://www.redhat.com/en/products/ai/openshift-ai>
+### IBM watsonx Platform
+{: #ibm-watsonx-platform}
 
-- IBM — watsonx.ai (product page) — <https://www.ibm.com/products/watsonx-ai>
+- [IBM watsonx.ai](https://www.ibm.com/products/watsonx-ai) — AI studio and model lifecycle management
+- [IBM watsonx.governance](https://www.ibm.com/products/watsonx-governance) — AI governance and risk management
+- [Governing AI assets with watsonx.governance](https://www.ibm.com/docs/en/watsonx/saas?topic=governing-ai) — Documentation
+- [IBM watsonx Orchestrate](https://www.ibm.com/products/watsonx-orchestrate) — AI orchestration and automation
+- [IBM watsonx.data](https://www.ibm.com/products/watsonx-data) — Data lakehouse platform
+- [watsonx.data integrated Milvus vector database](https://www.ibm.com/new/announcements/ibm-watsonx-data-vector-database-ai-ready-data-management) — Vector database announcement
 
-- IBM — watsonx.governance (product page) — <https://www.ibm.com/products/watsonx-governance>
+### IBM Granite Models & Guardrails
+{: #ibm-granite-models-and-guardrails}
 
-- IBM — Governing AI assets with watsonx.governance (documentation) — <https://www.ibm.com/docs/en/watsonx/saas?topic=governing-ai>
+- [IBM Granite Guardian](https://www.ibm.com/granite/docs/models/guardian/) — Safety and guardrail models
+- [IBM Granite Models](https://www.ibm.com/granite) — Open foundation models
 
-- IBM Granite Guardian (safety / guardrail models) — <https://www.ibm.com/granite/docs/models/guardian/>
+### Integration & Automation
+{: #integration-and-automation}
 
-- IBM — watsonx Orchestrate (product page) — <https://www.ibm.com/products/watsonx-orchestrate>
+- [IBM Cloud Pak for Business Automation](https://www.ibm.com/products/business-automation-workflow) — Workflow and decision automation
+- [Connecting watsonx Orchestrate to Cloud Pak for Business Automation](https://www.ibm.com/docs/en/watsonx/watson-orchestrate/current?topic=apps-cloud-pak-business-automation-as-service) — Integration documentation
+- [IBM webMethods Hybrid Integration](https://www.ibm.com/solutions/ipaas) — iPaaS and integration portfolio
+- [IBM API Connect](https://www.ibm.com/products/api-connect) — API management
+- [IBM Event Streams](https://www.ibm.com/products/event-streams) — Apache Kafka service
 
-- IBM — Connecting watsonx Orchestrate to Cloud Pak for Business Automation (documentation) — <https://www.ibm.com/docs/en/watsonx/watson-orchestrate/current?topic=apps-cloud-pak-business-automation-as-service>
+### Security & Governance
+{: #security-and-governance}
 
-- IBM — watsonx.data integrated Milvus vector database — <https://www.ibm.com/new/announcements/ibm-watsonx-data-vector-database-ai-ready-data-management>
+- [IBM Guardium Data Security Center](https://www.ibm.com/products/guardium-data-security-center) — Data security and AI security
+- [IBM Cloud Security and Compliance Center](https://www.ibm.com/products/security-compliance-center) — Compliance management
+- [IBM Cloud IAM](https://cloud.ibm.com/docs/account?topic=account-iamoverview) — Identity and access management
+- [IBM Key Protect](https://www.ibm.com/products/key-protect) — Key management service
+- [IBM Hyper Protect Crypto Services](https://www.ibm.com/products/hyper-protect-crypto) — Hardware security module
 
-- IBM — webMethods Hybrid Integration / iPaaS (integration portfolio) — <https://www.ibm.com/solutions/ipaas>
+### Industry Standards & Frameworks
+{: #industry-standards-and-frameworks}
 
+- [EU AI Act](https://artificialintelligenceact.eu/) — European Union AI regulation
+- [NAIC Model Bulletin on AI](https://content.naic.org/article/naic-adopts-model-bulletin-use-artificial-intelligence-systems-insurers) — US insurance AI guidance
+- [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — LLM security risks
+- [GDPR](https://gdpr.eu/) — General Data Protection Regulation
+- [DORA](https://www.digital-operational-resilience-act.com/) — Digital Operational Resilience Act
+
+### Agent Frameworks & Tools
+{: #agent-frameworks-and-tools}
+
+- [LangChain](https://www.langchain.com/) — Agent development framework
+- [LangGraph](https://langchain-ai.github.io/langgraph/) — Stateful agent orchestration
+- [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) — Agent interoperability standard
