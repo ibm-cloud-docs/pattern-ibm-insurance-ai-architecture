@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-06-14"
+lastupdated: "2026-06-15"
 
 keywords:
 
@@ -13,7 +13,7 @@ subcollection: pattern-ibm-insurance-ai-architecture
 {{site.data.keyword.attribute-definition-list}}
 
 
-# Building an IBM Cloud and Red Hat AI—Powered Insurance Architecture Pattern
+# Building an IBM Cloud and Red Hat AI—Powered Insurance Architecture Pattern for Underwriting, Claims & Policy Service
 {: #white-paper}
 
 A short description of what your white paper is about and what the reader will learn.
