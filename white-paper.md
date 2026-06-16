@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-06-15"
+lastupdated: "2026-06-16"
 
 keywords:
 
@@ -127,6 +127,7 @@ The table below maps each architecture layer to its primary capability and the I
 | 5 · Data Intelligence     | Unified data fabric, pipelines & ML lifecycle               | IBM watsonx.data lakehouse; IBM DataStage (data integration); IBM Knowledge Catalog; IBM watsonx.ai (model lifecycle). Optional third-party ecosystem: Databricks / Delta Live Tables, dbt, MLflow, Elementary (data observability)                                                                                                                                                                                                                                                                                                                           |
 | 6 · Governance & Security | Model safety, explainability, compliance, lineage           | IBM watsonx.governance — one integrated solution bundling AI Factsheets (model inventory & documentation), Watson OpenScale (fairness, bias, drift, quality, explainability) and the OpenPages-based governance console (model risk governance), with foundation-model risk evaluation against the AI Risk Atlas; IBM Granite Guardian (run-time guardrails); IBM Guardium AI Security (part of IBM Guardium Data Security Center); IBM Knowledge Catalog; IBM Cloud IAM, Key Protect / Hyper Protect Crypto, Secrets Manager, Security and Compliance Center |
 | 7 · Human Oversight       | Approval checkpoints, human review & deterministic fallback | IBM Cloud Pak for Business Automation (Business Automation Workflow, Operational Decision Manager / decision services, Business Automation Document Processing); watsonx Orchestrate human-in-the-loop approvals; review portal                                                                                                                                                                                                                                                                                                                               |
+{: caption="Table 1. Seven-layer architecture pattern with IBM Cloud and Red Hat AI components"}
 
 ## 7. Architecture Diagram
 {: #architecture-diagram}
@@ -134,6 +135,7 @@ The table below maps each architecture layer to its primary capability and the I
 The diagram presents the seven layers and the central Red Hat AI reasoning engine. Functional layers 1–5 flow top-to-bottom; layers 6 and 7 are cross-cutting and apply to every functional layer.
 
 ![Seven-layer IBM Cloud and Red Hat AI insurance architecture pattern with central reasoning engine and targeted business outcomes.](Diagrams/Insurance_Architecture_Diagram.png)
+{: caption="Figure 1. Seven-layer intelligent insurance architecture pattern on IBM Cloud"}
 
 *Figure 1. Seven-layer intelligent insurance architecture pattern on IBM Cloud.*
 
@@ -189,6 +191,7 @@ The ranges below are illustrative targets drawn from typical pilot implementatio
 | 30–40% better first-contact resolution | Engagement layer + Policy Service Agent resolving servicing requests in one interaction using grounded knowledge            |
 | 50–60% fewer compliance exceptions     | Governance layer enforcing policy-aware, explainable decisions with continuous bias / drift monitoring and full lineage     |
 | 8–10% human-override ratio             | Human Oversight layer applying calibrated approval gates to high-risk underwriting, claims and reinsurance payouts          |
+{: caption="Table 2. Target business outcomes and primary mechanisms"}
 
 ## 9. Key Considerations
 {: #key-considerations}
@@ -270,7 +273,8 @@ Map the architecture to the controls regulators expect. Indicative obligations a
 | GDPR / data protection             | PII minimisation at the gateway, consent and lineage tracking, customer-managed encryption                                          |
 | Solvency II / IFRS 17              | Auditable, explainable inputs to reserving and capital decisions via governed data lineage                                          |
 | DORA (operational resilience)      | Resilient, monitored services with incident logging and tested failover                                                             |
-| Fair-lending / anti-discrimination | Continuous bias and fairness monitoring on protected attributes via Watson OpenScale                                                |
+| Fair-lending / anti-discrimination | Continuous bias and fairness monitoring on protected attributes via Watson OpenScale                                                             |
+{: caption="Table 3. Regulatory requirements and pattern support"}
 
 **Note:** this section is general guidance, not legal advice. Confirm the applicable obligations and high-risk classifications with your compliance and legal functions for each jurisdiction and line of business.
 
