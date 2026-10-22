@@ -154,7 +154,7 @@ Agents read and write to systems of record through an event-driven integration l
 
 Underneath, a unified data fabric on IBM watsonx.data consolidates structured and unstructured insurance data, with IBM DataStage for data integration and IBM Knowledge Catalog for cataloguing and governance. Red Hat AI manages the model lifecycle. Where a client already runs a third-party data estate, ecosystem tools  Databricks / Delta Live Tables and dbt for pipelines, MLflow for experiment tracking, and Elementary for data observability (freshness, volume and quality tests)  plug in at this layer so the intelligence feeding agents and models stays trustworthy and monitored.
 
-### Stage 6  Governance & Security (cross-cutting)
+### Stage 6  Governance & Security 
 {: #stage-6-governance-and-security}
 
 Every model interaction is governed. IBM watsonx.governance is a single integrated solution that bundles AI Factsheets (a model inventory and documentation of each use case and model), Watson OpenScale (run-time monitoring of fairness, bias, drift, quality and explainability, using techniques such as SHAP and LIME) and an OpenPages-based governance console for model risk governance, control evidence and workflow. It evaluates foundation-model risk against the AI Risk Atlas (risk dimensions such as prompt injection, toxicity and hallucination). IBM Granite Guardian enforces run-time guardrails on inputs, outputs and agent tool-calls; IBM Guardium AI Security (part of IBM Guardium Data Security Center) secures the AI deployments and surfaces shadow-AI and policy-violation risks; and IBM Knowledge Catalog maintains lineage, glossary, domains and metadata tagging. This is where the “constitutional” boundaries are defined, measured and enforced.
@@ -198,10 +198,7 @@ Garbage-in undermines even the best models. Enforce data tests and observability
 
 Set override thresholds by decision risk, not uniformly. Monitor the override rate as a live signal: a rate climbing well above the 8–10% target indicates model or data drift; a rate near zero on high-risk decisions may indicate insufficient scrutiny.
 
-### Cost and FinOps
-{: #cost-and-finops}
 
-Inference and vector search dominate run cost at scale. Track cost-per-decision, cache and batch where possible, right-size serving, and tie spend to the realised KPI improvements above.
 
 ## 10. Security, Compliance & Responsible AI
 {: #security-compliance-and-responsible-ai}
