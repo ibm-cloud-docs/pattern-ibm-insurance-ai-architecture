@@ -119,8 +119,7 @@ The table below maps each architecture layer to its primary capability and the I
 
 The diagram presents the seven layers and the central Red Hat AI reasoning engine. Functional layers 1–5 flow top-to-bottom; layers 6 and 7 are cross-cutting and apply to every functional layer.
 
-![Seven-layer IBM Cloud and Red Hat AI insurance architecture pattern with central reasoning engine and targeted business outcomes.](Diagrams/Insurance_Architecture_Diagram.png)
-{: caption="Figure 1. Seven-layer intelligent insurance architecture pattern on IBM Cloud"}
+![Seven-layer IBM Cloud and Red Hat AI insurance architecture pattern with central reasoning engine and targeted business outcomes.](Diagrams/Insurance_Architecture_Diagram.png){: caption="Figure 1. Seven-layer intelligent insurance architecture pattern on IBM Cloud"}
 
 *Figure 1. Seven-layer intelligent insurance architecture pattern on IBM Cloud.*
 
