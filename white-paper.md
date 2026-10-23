@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-22"
+lastupdated: "2026-10-23"
 
 keywords:
 
@@ -110,7 +110,7 @@ The table below maps each architecture layer to its primary capability and the I
 | 3 · Insurance Knowledge   | Enterprise memory & retrieval (RAG)                         | IBM watsonx.data with integrated Milvus vector database; watsonx embeddings & semantic search; document and clause store                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | 4 · Integration (EDA)     | Event-driven connectivity to core systems                   | IBM Event Streams (Apache Kafka); IBM webMethods Hybrid Integration / IBM App Connect (any-to-any transformation); IBM MQ; IBM API Connect; Guidewire / SAP / core-system connectors                                                                                                                                                                                                                                                                                                                                                                          |
 | 5 · Data Intelligence     | Unified data fabric, pipelines & ML lifecycle               | IBM watsonx.data lakehouse; IBM DataStage (data integration); IBM Knowledge Catalog; IBM watsonx (model lifecycle). Optional third-party ecosystem: Databricks / Delta Live Tables, dbt, MLflow, Elementary (data observability)                                                                                                                                                                                                                                                                                                                           |
-| 6 · Governance & Security | Model safety, explainability, compliance, lineage           | IBM watsonx.governance   one integrated solution bundling AI Factsheets (model inventory & documentation), Watson OpenScale (fairness, bias, drift, quality, explainability) and the OpenPages-based governance console (model risk governance), with foundation-model risk evaluation against the AI Risk Atlas; IBM Granite Guardian (run-time guardrails); IBM Guardium AI Security (part of IBM Guardium Data Security Center); IBM Knowledge Catalog; IBM Cloud IAM, Key Protect / Hyper Protect Crypto, Secrets Manager, Security and Compliance Center |
+| 6 · Governance & Security | Model safety, explainability, compliance, lineage           | IBM watsonx.governance   one integrated solution bundling AI Factsheets (model inventory & documentation), Watson OpenScale (fairness, bias, drift, quality, explainability) and the OpenPages-based governance console (model risk governance), with foundation-model risk evaluation against the AI Risk Atlas; IBM Granite Guardian (run-time guardrails); IBM Guardium AI Security (part of IBM Guardium Data Security Center); IBM Knowledge Catalog; IBM Cloud IAM, Key Protect, Secrets Manager, Security and Compliance Center |
 | 7 · Human Oversight       | Approval checkpoints, human review & deterministic fallback | IBM Cloud Pak for Business Automation (Business Automation Workflow, Operational Decision Manager / decision services, Business Automation Document Processing); watsonx Orchestrate human-in-the-loop approvals; review portal                                                                                                                                                                                                                                                                                                                               |
 {: caption="Table 1. Seven-layer architecture pattern with IBM Cloud and Red Hat AI components"}
 
@@ -205,7 +205,7 @@ Set override thresholds by decision risk, not uniformly. Monitor the override ra
 ### Defence in depth and zero trust
 {: #defence-in-depth-and-zero-trust}
 
-Apply least-privilege access through IBM Cloud IAM, encrypt data in transit and at rest with customer-managed keys (Key Protect / Hyper Protect Crypto Services), store credentials in Secrets Manager, and keep traffic on private endpoints within a VPC. Concretely, route all inbound and outbound traffic for API Connect, Event Streams, watsonx.data and Red Hat AI inference through IBM Cloud VPC private endpoints, so no service call traverses the public internet. Use the IBM Cloud Security and Compliance Center to manage and evidence compliance posture continuously. Segment environments and log every access and model call for audit.
+Apply least-privilege access through IBM Cloud IAM, encrypt data in transit and at rest with customer-managed keys (IBM Key Protect), store credentials in Secrets Manager, and keep traffic on private endpoints within a VPC. Concretely, route all inbound and outbound traffic for API Connect, Event Streams, watsonx.data and Red Hat AI inference through IBM Cloud VPC private endpoints, so no service call traverses the public internet. Use the IBM Cloud Security and Compliance Center to manage and evidence compliance posture continuously. Segment environments and log every access and model call for audit.
 
 ### LLM-specific threats
 {: #llm-specific-threats}
@@ -304,7 +304,6 @@ The sources below were used to verify current product capabilities and are recom
 - [IBM Cloud Security and Compliance Center](https://www.ibm.com/products/security-compliance-center)  Compliance management
 - [IBM Cloud IAM](https://cloud.ibm.com/docs/account?topic=account-iamoverview)  Identity and access management
 - [IBM Key Protect](https://www.ibm.com/products/key-protect)  Key management service
-- [IBM Hyper Protect Crypto Services](https://www.ibm.com/products/hyper-protect-crypto)  Hardware security module
 
 ### Industry Standards & Frameworks
 {: #industry-standards-and-frameworks}
