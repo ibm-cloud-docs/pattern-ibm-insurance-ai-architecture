@@ -119,9 +119,7 @@ The table below maps each architecture layer to its primary capability and the I
 
 The diagram presents the seven layers and the central Red Hat AI reasoning engine. Functional layers 1–5 flow top-to-bottom; layers 6 and 7 are cross-cutting and apply to every functional layer.
 
-![Seven-layer IBM Cloud and Red Hat AI insurance architecture pattern with central reasoning engine and targeted business outcomes.](Diagrams/Insurance_Architecture_Diagram.png){: caption="Figure 1. Seven-layer intelligent insurance architecture pattern on IBM Cloud"}
-
-*Figure 1. Seven-layer intelligent insurance architecture pattern on IBM Cloud.*
+![Seven-layer IBM Cloud and Red Hat AI insurance architecture pattern with central reasoning engine and targeted business outcomes.](Diagrams/Insurance_Architecture_Diagram.png){: caption="Seven-layer intelligent insurance architecture pattern on IBM Cloud"}
 
 ## 8. End-to-End Pipeline   7-Stage Architecture
 {: #end-to-end-pipeline-7-stage-architecture}
@@ -136,7 +134,7 @@ A customer, broker or adjuster interacts in natural language through web, mobile
 ### Stage 2  Agentic AI Orchestration
 {: #stage-2-agentic-ai-orchestration}
 
-The request is routed to the appropriate specialised agent  Underwriting, Claims, Fraud or Policy Service  by a supervisor pattern. IBM watsonx Orchestrate is the supported control plane that defines the supervised workflows, routing and human-in-the-loop approval gates and integrates with Red Hat AI through its OpenAI-compatible API. Agent logic itself can be built with LangChain / LangGraph and wrapped as Orchestrate skills/tools, giving teams open frameworks for stateful reasoning under an enterprise-governed plane. Each agent decomposes the task into steps, calls tools and sub-agents (using MCP / A2A interoperability), and reasons on the shared Red Hat AI on IBM Cloud engine. Because all agents draw on the same governed inference service, behaviour, safety policy and observability stay consistent across the value chain.
+The request is routed to the appropriate specialised agent  Underwriting, Claims, Fraud or Policy Service  by a supervisor pattern. IBM watsonx Orchestrate is the supported control plane that defines the supervised workflows, routing and human-in-the-loop approval gates and integrates with Red Hat AI. Agent logic itself can be built with LangChain / LangGraph and wrapped as Orchestrate skills/tools, giving teams open frameworks for stateful reasoning under an enterprise-governed plane. Each agent decomposes the task into steps, calls tools and sub-agents (using MCP / A2A interoperability), and reasons on the shared Red Hat AI on IBM Cloud engine. Because all agents draw on the same governed inference service, behaviour, safety policy and observability stay consistent across the value chain.
 
 ### Stage 3  Insurance Knowledge & Retrieval
 {: #stage-3-insurance-knowledge-and-retrieval}
@@ -158,7 +156,7 @@ Underneath, a unified data fabric on IBM watsonx.data consolidates structured an
 
 Every model interaction is governed. IBM watsonx.governance is a single integrated solution that bundles AI Factsheets (a model inventory and documentation of each use case and model), Watson OpenScale (run-time monitoring of fairness, bias, drift, quality and explainability, using techniques such as SHAP and LIME) and an OpenPages-based governance console for model risk governance, control evidence and workflow. It evaluates foundation-model risk against the AI Risk Atlas (risk dimensions such as prompt injection, toxicity and hallucination). IBM Granite Guardian enforces run-time guardrails on inputs, outputs and agent tool-calls; IBM Guardium AI Security (part of IBM Guardium Data Security Center) secures the AI deployments and surfaces shadow-AI and policy-violation risks; and IBM Knowledge Catalog maintains lineage, glossary, domains and metadata tagging. This is where the “constitutional” boundaries are defined, measured and enforced.
 
-### Stage 7  Human Oversight (cross-cutting)
+### Stage 7  Human Oversight
 {: #stage-7-human-oversight}
 
 High-risk and regulatory decisions  large or contentious underwriting calls, complex or high-value claims, and reinsurance payouts  are routed to human reviewers before they take effect. IBM Cloud Pak for Business Automation provides the workflow, decision and document-processing engine, and watsonx Orchestrate can pause an agent flow to request human approval. For resilience, IBM Operational Decision Manager (decision services within Cloud Pak for Business Automation) executes deterministic business rules as a fallback when a decision awaits human approval or when model health degrades below thresholds defined in Watson OpenScale monitors  so the process stays safe and predictable even during a model outage. The architecture targets an 8–10% human-override ratio: enough oversight to satisfy regulators and manage tail risk, without eroding the automation gains delivered by the other layers.
@@ -170,7 +168,7 @@ High-risk and regulatory decisions  large or contentious underwriting calls, com
 ### Model strategy and tuning
 {: #model-strategy-and-tuning}
 
-Favour smaller, governed open models (e.g. the Granite family) tuned for insurance language with InstructLab over very large general models, to control cost, latency and risk. Standardise on the OpenAI-compatible interface so agents are portable across models, and route tasks to the cheapest model that meets the quality bar.
+Favour smaller, governed open models (e.g. the Granite family) tuned for insurance language with InstructLab over very large general models, to control cost, latency and risk.
 
 ### Agent design and orchestration
 {: #agent-design-and-orchestration}
