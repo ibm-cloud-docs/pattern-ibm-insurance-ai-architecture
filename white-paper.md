@@ -230,6 +230,7 @@ Use IBM watsonx.governance to operationalise responsible AI as one integrated so
 ### Good-to-have capabilities
 {: #good-to-have-capabilities}
 Not covered in this white paper, these are good to consider in your design
+
 - **MLOps / LLMOps automation**  CI/CD for prompts, agents and models with automated evaluation gates before promotion.
 
 - **End-to-end observability**  distributed tracing of agent and tool calls (e.g. OpenTelemetry GenAI conventions) feeding into IBM Cloud Logs / Instana for latency, cost and quality.
