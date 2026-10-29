@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-23"
+lastupdated: "2026-10-29"
 
 keywords:
 
@@ -13,7 +13,7 @@ subcollection: pattern-ibm-insurance-ai-architecture
 {{site.data.keyword.attribute-definition-list}}
 
 
-# Building an IBM Cloud and Red Hat AI Powered Insurance Architecture Pattern for Underwriting, Claims & Policy Service
+# Building an Insurance Architecture for Underwriting, Claims & Policy Service platform on IBM Cloud and Red Hat AI
 {: #white-paper}
 
 
@@ -26,7 +26,7 @@ subcollection: pattern-ibm-insurance-ai-architecture
 
 The insurance value chain distribution, underwriting, policy servicing, claims and reinsurance remains one of the most document-heavy, judgment-intensive and tightly regulated processes in financial services. Decisions hinge on unstructured evidence (submissions, policy wordings, medical reports, loss adjuster notes) and must be defensible to regulators, auditors and customers. Generative and agentic AI can compress cycle times and lift straight-through processing dramatically, but only if every decision remains safe, explainable and auditable.
 
-This pattern describes a reusable reference architecture that places Red Hat AI on IBM Cloud at the centre as a shared, governed reasoning engine, surrounded by seven cooperating layers that span customer engagement, agentic orchestration, enterprise knowledge, core-system integration, the data fabric, governance and human oversight. The design treats governance and human control as first-class, cross-cutting concerns rather than afterthoughts the essence of a “constitutional AI” approach in which the system operates within explicit, enforced boundaries.
+This pattern describes a reference architecture that on Red Hat AI on IBM Cloud at the centre as a shared, governed reasoning engine, surrounded by several layers that span customer engagement, agentic orchestration, enterprise knowledge, core-system integration, the data fabric, governance and human oversight. The design treats governance and human control as first-class, cross-cutting concerns rather than afterthoughts the essence of a “constitutional AI” approach in which the system operates within explicit, enforced boundaries.
 
 
 ## 2. Problem Statement
@@ -48,9 +48,9 @@ Carriers are caught between rising cost-to-serve and rising expectations. Five s
 ## 3. Objective of the Pattern
 {: #objective-of-the-pattern}
 
-The objective is to define a vendor-aligned, layered and reusable architecture pattern that enterprise teams can adopt to operationalise agentic AI across insurance, with governance and human oversight built in from day one. Specifically, the pattern aims to:
+The objective is to define a vendor-aligned, layered and reusable architecture pattern that enterprise teams can adopt to operationalise agentic AI across insurance, with governance and human oversight built in from day one. Specifically, the pattern aims to cover:
 
-1.  Establish Red Hat AI on IBM Cloud as a single, governed reasoning engine that specialised agents share across underwriting, claims, fraud and policy servicing.
+1.  Demonstrate and establish Red Hat AI on IBM Cloud as a single, governed reasoning engine that specialised agents share across underwriting, claims, fraud and policy servicing.
 
 2.  Provide a clear separation of concerns across seven conceptual layers so that engagement, orchestration, knowledge, integration, data, governance and human oversight can each evolve independently.
 
@@ -80,7 +80,7 @@ This pattern is written for the stakeholders who design, approve and govern AI-e
 ## 5. Architecture Overview
 {: #architecture-overview}
 
-The architecture is organised as seven numbered layers: five functional layers (1–5: Engagement, Agentic Orchestration, Knowledge, Integration, Data Intelligence) that handle the flow of work top-to-bottom, plus two cross-cutting layers (6–7: Governance & Security and Human Oversight) that apply to every functional layer. The Red Hat AI on IBM Cloud reasoning engine is not a separate layer but a shared core service: it is consumed by all functional layers and surfaced through the Orchestration layer, where the specialised agents invoke it.
+The architecture is organised as seven layers: five functional layers (1–5: Engagement, Agentic Orchestration, Knowledge, Integration, Data Intelligence) that handle the flow of work top-to-bottom, plus two cross-cutting layers (6–7: Governance & Security and Human Oversight) that apply to every functional layer. The Red Hat AI on IBM Cloud reasoning engine is not a separate layer but a shared core service: it is consumed by all functional layers and surfaced through the Orchestration layer, where the specialised agents invoke it.
 
 - **1 · Engagement Layer**   natural-language channels for customers, brokers and adjusters, exposed through managed APIs behind a secure prompt gateway with guardrails and data-loss protection.
 
@@ -105,13 +105,13 @@ The table below maps each architecture layer to its primary capability and the I
 | **Layer / concern**       | **Capability**                                              | **IBM Cloud & software components**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 |---------------------------|-------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Reasoning engine          | Shared, governed LLM inference and tuning                   | Red Hat AI Inference on IBM Cloud with RHEL AI with the open Granite model family + InstructLab.Companion: IBM watsonx(AI studio, embeddings, prompt engineering, model lifecycle)                                                                                                                                                                                                                                                                            |
-| 1 · Engagement            | Natural-language channels & secure prompt gateway           | IBM API Connect; IBM App Connect; web / mobile / voice channels; IBM Granite Guardian safety models for prompt-injection / jailbreak detection and PII / DLP filtering                                                                                                                                                                                                                                                                                                                                                                                        |
-| 2 · Agentic Orchestration | Function-specific agents & multi-agent coordination         | IBM watsonx Orchestrate as the supported control plane (supervisor workflows, human-approval steps, OpenAI-compatible integration with Red Hat AI); LangChain / LangGraph as the agent-build framework, wrapped as Orchestrate skills/tools; MCP / A2A protocols                                                                                                                                                                                                                                                                                              |
-| 3 · Insurance Knowledge   | Enterprise memory & retrieval (RAG)                         | IBM watsonx.data with integrated Milvus vector database; watsonx embeddings & semantic search; document and clause store                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| 4 · Integration (EDA)     | Event-driven connectivity to core systems                   | IBM Event Streams (Apache Kafka); IBM webMethods Hybrid Integration / IBM App Connect (any-to-any transformation); IBM MQ; IBM API Connect; Guidewire / SAP / core-system connectors                                                                                                                                                                                                                                                                                                                                                                          |
-| 5 · Data Intelligence     | Unified data fabric, pipelines & ML lifecycle               | IBM watsonx.data lakehouse; IBM DataStage (data integration); IBM Knowledge Catalog; IBM watsonx (model lifecycle). Optional third-party ecosystem: Databricks / Delta Live Tables, dbt, MLflow, Elementary (data observability)                                                                                                                                                                                                                                                                                                                           |
-| 6 · Governance & Security | Model safety, explainability, compliance, lineage           | IBM watsonx.governance   one integrated solution bundling AI Factsheets (model inventory & documentation), Watson OpenScale (fairness, bias, drift, quality, explainability) and the OpenPages-based governance console (model risk governance), with foundation-model risk evaluation against the AI Risk Atlas; IBM Granite Guardian (run-time guardrails); IBM Guardium AI Security (part of IBM Guardium Data Security Center); IBM Knowledge Catalog; IBM Cloud IAM, Key Protect, Secrets Manager, Security and Compliance Center |
-| 7 · Human Oversight       | Approval checkpoints, human review & deterministic fallback | IBM Cloud Pak for Business Automation (Business Automation Workflow, Operational Decision Manager / decision services, Business Automation Document Processing); watsonx Orchestrate human-in-the-loop approvals; review portal                                                                                                                                                                                                                                                                                                                               |
+| (1) Engagement            | Natural-language channels & secure prompt gateway           | IBM API Connect; IBM App Connect; web / mobile / voice channels; IBM  Guardian safety models for prompt-injection / jailbreak detection and PII / DLP filtering                                                                                                                                                                                                                                                                                                                                                                                        |
+| (2) Agentic Orchestration | Function-specific agents & multi-agent coordination         | IBM watsonx Orchestrate as the supported control plane (supervisor workflows, human-approval steps), LangChain / LangGraph as the agent-build framework, wrapped as Orchestrate skills/tools; MCP / A2A protocols                                                                                                                                                                                                                                                                                              |
+| (3) Insurance Knowledge   | Enterprise memory & retrieval (RAG)                         | IBM watsonx.data with integrated Milvus vector database; watsonx embeddings & semantic search; document and clause store                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| (4) Integration (EDA)     | Event-driven connectivity to core systems                   | IBM Event Streams (Apache Kafka); IBM webMethods Hybrid Integration / IBM App Connect (any-to-any transformation); IBM MQ; IBM API Connect; Guidewire / SAP / core-system connectors                                                                                                                                                                                                                                                                                                                                                                          |
+| (5) Data Intelligence     | Unified data fabric, pipelines & ML lifecycle               | IBM watsonx.data lakehouse; IBM DataStage (data integration); IBM Knowledge Catalog; IBM watsonx (model lifecycle). Optional third-party ecosystem: Databricks / Delta Live Tables, dbt, MLflow, Elementary (data observability)                                                                                                                                                                                                                                                                                                                           |
+| (6) Governance & Security | Model safety, explainability, compliance, lineage           | IBM watsonx.governance   one integrated solution bundling AI Factsheets (model inventory & documentation), Watson OpenScale (fairness, bias, drift, quality, explainability) and the OpenPages-based governance console (model risk governance), with foundation-model risk evaluation against the AI Risk Atlas; IBM Guardian (run-time guardrails); IBM Guardium AI Security (part of IBM Guardium Data Security Center); IBM Knowledge Catalog; IBM Cloud IAM, Key Protect, Secrets Manager, Security and Compliance Center |
+| (7) Human Oversight       | Approval checkpoints, human review & deterministic fallback | IBM Cloud Pak for Business Automation (Business Automation Workflow, Operational Decision Manager / decision services, Business Automation Document Processing); watsonx Orchestrate human-in-the-loop approvals; review portal                                                                                                                                                                                                                                                                                                                               |
 {: caption="Table 1. Seven-layer architecture pattern with IBM Cloud and Red Hat AI components"}
 
 ## 7. Architecture Diagram
@@ -121,7 +121,7 @@ The diagram presents the seven layers and the central Red Hat AI reasoning engin
 
 ![Seven-layer IBM Cloud and Red Hat AI insurance architecture pattern with central reasoning engine and targeted business outcomes.](Diagrams/Insurance_Architecture_Diagram.png){: caption="Seven-layer intelligent insurance architecture pattern on IBM Cloud"}
 
-## 8. End-to-End Pipeline   7-Stage Architecture
+## 8. 7-Stage Architecture Pipeline
 {: #end-to-end-pipeline-7-stage-architecture}
 
 The following walkthrough traces a request   for example a new claim or an underwriting submission   through the seven layers, showing how reasoning, knowledge, integration and control combine.
@@ -129,22 +129,22 @@ The following walkthrough traces a request   for example a new claim or an under
 ### Stage 1  Engagement
 {: #stage-1-engagement}
 
-A customer, broker or adjuster interacts in natural language through web, mobile, voice or partner channels. Requests enter through IBM API Connect and pass a secure prompt gateway that authenticates the caller, applies rate limits, strips or tokenises PII, and runs prompt-injection and content guardrails (IBM Granite Guardian) before any text reaches a model. This establishes a controlled, auditable boundary between the outside world and the reasoning engine.
+A customer, broker or adjuster interacts in natural language through web, mobile, voice or partner channels. Requests enter through IBM API Connect and pass a secure prompt gateway that authenticates the caller, applies rate limits, strips or tokenises PII, and runs prompt-injection and content guardrails (IBM  Guardian) before any text reaches a model. This establishes a controlled, auditable boundary between the outside world and the reasoning engine.
 
 ### Stage 2  Agentic AI Orchestration
 {: #stage-2-agentic-ai-orchestration}
 
-The request is routed to the appropriate specialised agent  Underwriting, Claims, Fraud or Policy Service  by a supervisor pattern. IBM watsonx Orchestrate is the supported control plane that defines the supervised workflows, routing and human-in-the-loop approval gates and integrates with Red Hat AI. Agent logic itself can be built with LangChain / LangGraph and wrapped as Orchestrate skills/tools, giving teams open frameworks for stateful reasoning under an enterprise-governed plane. Each agent decomposes the task into steps, calls tools and sub-agents (using MCP / A2A interoperability), and reasons on the shared Red Hat AI on IBM Cloud engine. Because all agents draw on the same governed inference service, behaviour, safety policy and observability stay consistent across the value chain.
+The request is routed to the appropriate specialised agent  Underwriting, Claims, Fraud or Policy Service  by a supervisor pattern. IBM watsonx Orchestrate is the centralagent plane and this is the supported control plane that defines the supervised workflows, routing and human-in-the-loop approval gates and integrates with Red Hat AI. Agent logic itself can be built with LangChain / LangGraph and wrapped as Orchestrate skills/tools, giving teams open frameworks for stateful reasoning under an enterprise-governed plane. Each agent decomposes the task into steps, calls tools and sub-agents (using MCP / A2A interoperability), and reasons on the shared Red Hat AI on IBM Cloud engine. Because all agents draw on the same governed inference service, behaviour, safety policy and observability stay consistent across the value chain.
 
 ### Stage 3  Insurance Knowledge & Retrieval
 {: #stage-3-insurance-knowledge-and-retrieval}
 
-To ground reasoning in fact, agents retrieve relevant policy wordings, endorsements, contracts and prior decisions from the knowledge layer. Documents are chunked, embedded (watsonx embeddings) and indexed in the Milvus vector database integrated into IBM watsonx.data  provisioned through the watsonx.data console and its built-in Milvus connector, so the supported Milvus version tracks the platform rather than being pinned in the design. Results are surfaced through semantic search. Retrieval-augmented generation (RAG) keeps responses anchored to authoritative, governed content rather than model memory, and Granite Guardian can validate groundedness to flag answers not supported by the retrieved context  essential for explainability and accuracy in regulated decisions.
+To ground reasoning in fact, agents retrieve relevant policy wordings, endorsements, contracts and prior decisions from the knowledge layer. Documents are chunked, embedded (watsonx embeddings) and indexed in the Milvus vector database integrated into IBM watsonx.data  provisioned through the watsonx.data console and its built-in Milvus connector, so the supported Milvus version tracks the platform rather than being pinned in the design. Results are surfaced through semantic search. Retrieval-augmented generation (RAG) keeps responses anchored to authoritative, governed content rather than model memory, and  Guardian can validate groundedness to flag answers not supported by the retrieved context  essential for explainability and accuracy in regulated decisions.
 
 ### Stage 4  Integration with Core Systems
 {: #stage-4-integration-with-core-systems}
 
-Agents read and write to systems of record through an event-driven integration layer. IBM Event Streams (Apache Kafka) carries business events (FNOL received, risk re-rated, payment authorised) to and from policy, claims and billing platforms; IBM webMethods Hybrid Integration / IBM App Connect performs any-to-any transformation; IBM MQ provides assured messaging; and packaged Guidewire / SAP connectors handle core-system semantics. Event-driven design decouples AI from the cores, enabling near-real-time orchestration without tight, fragile point-to-point coupling. (Where a client has an existing non-IBM integration estate  for example MuleSoft  it can be substituted at this layer.)
+Agents read and write to systems of record through an event-driven integration layer. IBM Event Streams (Apache Kafka) carries business events (FNOL received, risk re-rated, payment authorised) to and from policy, claims and billing platforms; IBM webMethods Hybrid Integration / IBM App Connect performs any-to-any transformation; IBM MQ provides assured messaging; and packaged Guidewire / SAP connectors handle core-system semantics. Event-driven design decouples AI from the cores, enabling near-real-time orchestration without tight, fragile point-to-point coupling.
 
 ### Stage 5  Data Intelligence
 {: #stage-5-data-intelligence}
@@ -154,7 +154,7 @@ Underneath, a unified data fabric on IBM watsonx.data consolidates structured an
 ### Stage 6  Governance & Security 
 {: #stage-6-governance-and-security}
 
-Every model interaction is governed. IBM watsonx.governance is a single integrated solution that bundles AI Factsheets (a model inventory and documentation of each use case and model), Watson OpenScale (run-time monitoring of fairness, bias, drift, quality and explainability, using techniques such as SHAP and LIME) and an OpenPages-based governance console for model risk governance, control evidence and workflow. It evaluates foundation-model risk against the AI Risk Atlas (risk dimensions such as prompt injection, toxicity and hallucination). IBM Granite Guardian enforces run-time guardrails on inputs, outputs and agent tool-calls; IBM Guardium AI Security (part of IBM Guardium Data Security Center) secures the AI deployments and surfaces shadow-AI and policy-violation risks; and IBM Knowledge Catalog maintains lineage, glossary, domains and metadata tagging. This is where the “constitutional” boundaries are defined, measured and enforced.
+Every model interaction is governed. IBM watsonx.governance is a single integrated solution that bundles AI Factsheets (a model inventory and documentation of each use case and model), Watson OpenScale (run-time monitoring of fairness, bias, drift, quality and explainability, using techniques such as SHAP and LIME) and an OpenPages-based governance console for model risk governance, control evidence and workflow. It evaluates foundation-model risk against the AI Risk Atlas (risk dimensions such as prompt injection, toxicity and hallucination). IBM Guardian enforces run-time guardrails on inputs, outputs and agent tool-calls; IBM Guardium AI Security (part of IBM Guardium Data Security Center) secures the AI deployments and surfaces shadow-AI and policy-violation risks; and IBM Knowledge Catalog maintains lineage, glossary, domains and metadata tagging. This is where the “constitutional” boundaries are defined, measured and enforced.
 
 ### Stage 7  Human Oversight
 {: #stage-7-human-oversight}
@@ -227,26 +227,9 @@ Treat the prompt gateway as a security control plane: defend against prompt inje
 
 Use IBM watsonx.governance to operationalise responsible AI as one integrated solution: maintain AI Factsheets for every use case and model, evaluate models against the AI Risk Atlas, and continuously monitor fairness, bias, drift and explainability with Watson OpenScale through the OpenPages-based governance console. Define explicit behavioural boundaries (the “constitution”) and enforce them at run time through Granite Guardian guardrails and human approval gates, so the system stays within policy by design.
 
-### Insurance regulatory alignment
-{: #insurance-regulatory-alignment}
-
-Map the architecture to the controls regulators expect. Indicative obligations and how the pattern supports them:
-
-| **Framework**                      | **Relevance & how the pattern helps**                                                                                               |
-|------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| EU AI Act                          | Insurance pricing / underwriting may be high-risk; supported via documented use cases, risk evaluation, human oversight and logging |
-| NAIC Model Bulletin on AI (US)     | Governance, testing and accountability for AI in insurance decisions  evidenced through OpenPages and Factsheets                   |
-| GDPR / data protection             | PII minimisation at the gateway, consent and lineage tracking, customer-managed encryption                                          |
-| Solvency II / IFRS 17              | Auditable, explainable inputs to reserving and capital decisions via governed data lineage                                          |
-| DORA (operational resilience)      | Resilient, monitored services with incident logging and tested failover                                                             |
-| Fair-lending / anti-discrimination | Continuous bias and fairness monitoring on protected attributes via Watson OpenScale                                                             |
-{: caption="Table 3. Regulatory requirements and pattern support"}
-
-**Note:** this section is general guidance, not legal advice. Confirm the applicable obligations and high-risk classifications with your compliance and legal functions for each jurisdiction and line of business.
-
 ### Good-to-have capabilities
 {: #good-to-have-capabilities}
-
+Not covered in this white paper, these are good to consider in your design
 - **MLOps / LLMOps automation**  CI/CD for prompts, agents and models with automated evaluation gates before promotion.
 
 - **End-to-end observability**  distributed tracing of agent and tool calls (e.g. OpenTelemetry GenAI conventions) feeding into IBM Cloud Logs / Instana for latency, cost and quality.
