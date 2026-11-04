@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-10-29"
+lastupdated: "2026-11-04"
 
 keywords:
 
@@ -149,7 +149,7 @@ Agents read and write to systems of record through an event-driven integration l
 ### Stage 5  Data Intelligence
 {: #stage-5-data-intelligence}
 
-Underneath, a unified data fabric on IBM watsonx.data consolidates structured and unstructured insurance data, with IBM DataStage for data integration and IBM Knowledge Catalog for cataloguing and governance. Red Hat AI manages the model lifecycle. Where a client already runs a third-party data estate, ecosystem tools  Databricks / Delta Live Tables and dbt for pipelines, MLflow for experiment tracking, and Elementary for data observability (freshness, volume and quality tests)  plug in at this layer so the intelligence feeding agents and models stays trustworthy and monitored.
+Underneath, a unified data fabric on IBM watsonx.data consolidates structured and unstructured insurance data, with IBM DataStage for data integration and IBM Knowledge Catalog for cataloguing and governance. Red Hat AI manages the model lifecycle. Where a client already runs a third-party data estate, ecosystem tools  Databricks / Delta Live Tables and dbt (a SQL-based, version-controlled transformation tool with built-in data tests) for pipelines, MLflow for experiment tracking, and Elementary for data observability (freshness, volume and quality tests)  plug in at this layer so the intelligence feeding agents and models stays trustworthy and monitored.
 
 ### Stage 6  Governance & Security 
 {: #stage-6-governance-and-security}
