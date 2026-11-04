@@ -10,8 +10,8 @@ toc:
     navigation: hidden
     href: /docs/pattern-ibm-insurance-ai-architecture
     path: pattern-ibm-insurance-ai-architecture
-    label: Building an insurance architecture for underwriting, claims, and policy service on IBM Cloud and Red Hat AI
-    description: Reference architecture for governed agentic AI in insurance underwriting, claims, and policy servicing on Red Hat AI.
+    label: Building an insurance architecture for underwriting, claims, and policy service platform on IBM Cloud and Red Hat AI
+    description: This white paper presents a reference architecture that builds governance and human oversight into the design of an insurance architecture from the start, following a "constitutional AI" approach.
     authors:
     - name: Dwarkanath P Rao
       title: Senior Technical Staff Member, IBM Cloud
