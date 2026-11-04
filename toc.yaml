@@ -10,18 +10,18 @@ toc:
     navigation: hidden
     href: /docs/pattern-ibm-insurance-ai-architecture
     path: pattern-ibm-insurance-ai-architecture
-    label: White paper title
-    description: 128 characters or less. The description should expand upon the name, but don't add extra marketese words that inflate the length. Focus on keywords that users would be skimming and/or searching for, including any key IBM branded terms covered in the white paper.
+    label: Building an insurance architecture for underwriting, claims, and policy service on IBM Cloud and Red Hat AI
+    description: Reference architecture for governed agentic AI in insurance underwriting, claims, and policy servicing on Red Hat AI.
     authors:
     - name: Dwarkanath P Rao
       title: Senior Technical Staff Member, IBM Cloud
       job-description: I am a Senior Technical Staff Member in IBM Cloud.
-      image: rao.jpg
+      image: images/rao.jpg
       url: https://www.linkedin.com/in/dwarakanath/
     - name: Imran Khan
       title: Technical Solution Architect
       job-description: I am a Technical Solution Architect in IBM Cloud.
-      image: imran.jpg
+      image: images/imran.jpg
       url: https://www.linkedin.com/in/imran-khan-6499bb9
   entries:
   - navgroup:
