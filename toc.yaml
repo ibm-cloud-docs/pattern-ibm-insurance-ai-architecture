@@ -1,0 +1,30 @@
+toc:
+  properties:
+    subcollection: pattern-ibm-insurance-ai-architecture
+    industry: Insurance
+    use-case: AI and ML
+    compliance: none
+    audience: solution
+    category: solution_docs
+    content-type: white-paper
+    navigation: hidden
+    href: /docs/pattern-ibm-insurance-ai-architecture
+    path: pattern-ibm-insurance-ai-architecture
+    label: Building an insurance architecture for underwriting, claims, and policy service platform on IBM Cloud and Red Hat AI
+    description: This white paper presents a reference architecture that builds governance and human oversight into the design of an insurance architecture from the start, following a "constitutional AI" approach.
+    authors:
+    - name: Dwarkanath P Rao
+      title: Senior Technical Staff Member, IBM Cloud
+      job-description: I am a Senior Technical Staff Member in IBM Cloud.
+      image: images/rao.jpg
+      url: https://www.linkedin.com/in/dwarakanath/
+    - name: Imran Khan
+      title: Technical Solution Architect
+      job-description: I am a Technical Solution Architect in IBM Cloud.
+      image: images/imran.jpg
+      url: https://www.linkedin.com/in/imran-khan-6499bb9
+  entries:
+  - navgroup:
+      id: overview
+      topics:
+      - white-paper.md
